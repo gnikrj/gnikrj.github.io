@@ -1,0 +1,146 @@
+{
+  "name": "Jeff King",
+  "roles": [
+    "Finance operations leader",
+    "AI builder for finance teams",
+    "Order-to-cash specialist",
+    "Bridge between finance and engineering"
+  ],
+  "bio": "I've spent more than 20 years in order-to-cash and finance operations, at IBM and now ZoomInfo. These days most of my time goes to sitting with finance teams, finding the problems worth solving, building the AI tools that fix them, and teaching people to run what we built.",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jeffking99"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/gnikrj"
+    }
+  ],
+  "stats": [
+    {
+      "num": "20+",
+      "label": "years in order-to-cash and finance operations"
+    },
+    {
+      "num": "30+",
+      "label": "AI tools built for finance and accounting teams"
+    },
+    {
+      "num": "~100",
+      "label": "finance and accounting people taught to build with AI"
+    },
+    {
+      "num": "1",
+      "label": "open-source order-to-cash engine, live in your browser"
+    }
+  ],
+  "how": [
+    {
+      "t": "Sit with the team",
+      "d": "I start where the work happens: shadowing the people who run the process and asking how it really works, not how the documentation says it works."
+    },
+    {
+      "t": "Find the real problem",
+      "d": "A request for AI is a hypothesis. Sometimes the fix is a step removed or a field standardized, and sometimes it's an agent."
+    },
+    {
+      "t": "Prototype in days",
+      "d": "A working version in front of users beats a slide. We test it against a real deliverable and adjust."
+    },
+    {
+      "t": "Make it trustworthy",
+      "d": "Every number traces to a source, outputs get checked against the data, and controls are built in rather than bolted on."
+    },
+    {
+      "t": "Leave them owning it",
+      "d": "Guides, training and side-by-side building, so the team can run and extend the tool after I move on."
+    },
+    {
+      "t": "Know what to say no to",
+      "d": "Not every request should be built. I reframe it to the underlying problem and say no when the value isn't there."
+    }
+  ],
+  "experience": [
+    {
+      "org": "ZoomInfo",
+      "role": "Senior Manager, AR & Finance AI Transformation",
+      "years": "2023 – present",
+      "points": [
+        "Led the HighRadius collections rollout and the move off the legacy tool",
+        "Build AI tools, monitors and knowledge layers for accounting, FP&A and collections",
+        "Run the AI Accounting Champions program for the finance and accounting org"
+      ]
+    },
+    {
+      "org": "Jobcase",
+      "role": "Business Intelligence Manager",
+      "years": "2022 – 2023",
+      "points": [
+        "Wrote the SQL behind automated job-ad pricing and built Tableau dashboards for sales and account teams"
+      ]
+    },
+    {
+      "org": "IBM",
+      "role": "Quote-to-cash leadership roles",
+      "years": "1999 – 2022",
+      "points": [
+        "Ran the North America DSO and collections forecast",
+        "Built the data pipeline behind IBM's receivables factoring program",
+        "Led a 35-person collections organization; set up the Strategic Outsourcing billing team"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "group": "AI & building",
+      "items": [
+        "Claude Code",
+        "Claude Skills",
+        "MCP",
+        "APIs",
+        "Slack integrations",
+        "Evals",
+        "GitHub"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "SQL",
+        "Python",
+        "Node.js",
+        "Snowflake",
+        "Power BI / Fabric",
+        "Tableau",
+        "Excel"
+      ]
+    },
+    {
+      "group": "Finance systems",
+      "items": [
+        "SAP S/4HANA",
+        "Salesforce",
+        "HighRadius",
+        "Stripe",
+        "Okta SSO",
+        "Jira & Confluence"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "t": "Colgate University",
+      "d": "BA, English Literature"
+    },
+    {
+      "t": "Lean Six Sigma Green Belt",
+      "d": "IBM"
+    },
+    {
+      "t": "Professional Scrum Master I",
+      "d": "Scrum.org"
+    }
+  ],
+  "beyond": "Outside work I'm in Durham, NC. I chaired the City of Durham Human Relations Commission from 2018 to 2024 and work on voter turnout with Bull City Votes. The civic data projects above come from that work."
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeff King: finance operations and AI</title>
+<meta name="description" content="I&#x27;ve spent more than 20 years in order-to-cash and finance operations, at IBM and now ZoomInfo. These days most of my time goes to sitting with finance teams, finding the problems worth solving, building the AI tools that fix them, and teaching people to run what we built.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Jeff King</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#how">How I work</a><a href="#experience">Experience</a><a class="navlink" href="https://www.linkedin.com/in/jeffking99">LinkedIn <span class="ext" aria-hidden="true">&#8599;</span></a><a class="navlink" href="https://github.com/gnikrj">GitHub <span class="ext" aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow accent">Finance operations leader · AI builder for finance teams</p>
+    <h1>Hi, I'm Jeff.</h1>
+    <p class="bio">I&#x27;ve spent more than 20 years in order-to-cash and finance operations, at IBM and now ZoomInfo. These days most of my time goes to sitting with finance teams, finding the problems worth solving, building the AI tools that fix them, and teaching people to run what we built.</p>
+    <div class="stats"><div class="stat"><span class="num">20+</span><span class="lbl">years in order-to-cash and finance operations</span></div><div class="stat"><span class="num">30+</span><span class="lbl">AI tools built for finance and accounting teams</span></div><div class="stat"><span class="num">~100</span><span class="lbl">finance and accounting people taught to build with AI</span></div><div class="stat"><span class="num">1</span><span class="lbl">open-source order-to-cash engine, live in your browser</span></div></div>
+  </section>
+
+  <section id="work" class="lead" aria-labelledby="lead-h">
+    <p class="eyebrow accent">Featured project · live</p>
+    <div class="lead__grid">
+      <div>
+        <h2 id="lead-h">Ledgerline<span class="lead__sub">an order-to-cash engine with controls as code</span></h2>
+        <p class="summary">Bills SaaS and usage customers, recognizes revenue under ASC 606, applies cash and ages AR from one event log, with key controls enforced by the Rust compiler and a SOX-style evidence pack on every run. Synthetic data.</p>
+        <div class="actions">
+          <a class="btn primary" href="/ledgerline/app/">Open the console</a>
+          <a class="btn" href="/ledgerline/#try">Try to break it</a>
+          <a class="btn" href="https://github.com/gnikrj/ledgerline">Code <span class="ext" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+      <a class="lead__shot" href="/ledgerline/app/" aria-label="Open the Ledgerline console"><img src="img/ledgerline.jpg" alt="" loading="lazy"></a>
+    </div>
+    <div class="stats"><div class="stat"><span class="num">20</span><span class="lbl">scenarios, all passing</span></div><div class="stat"><span class="num">103/103</span><span class="lbl">expected results matched to the cent</span></div><div class="stat"><span class="num">17</span><span class="lbl">controls tested on every run</span></div></div>
+  </section>
+  <section aria-labelledby="more-h">
+    <h2 id="more-h">More work</h2>
+    <div class="grid">
+      <article class="card">
+        <p class="eyebrow">Order-to-cash analysis</p>
+        <h3><a href="https://github.com/gnikrj/portfolio/tree/main/projects/ar-collections-prioritizer">AR Aging &amp; Collections Prioritizer</a></h3>
+        <p class="summary">A synthetic order-to-cash dataset with DSO, aging buckets and a scoring model for which accounts to chase first.</p>
+        <p class="tags">Order-to-cash · Synthetic data · Python</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Civic data</p>
+        <h3><a href="https://github.com/gnikrj/portfolio/tree/main/projects/voter-outreach-prioritization">A Prioritization Model for Voter Outreach</a></h3>
+        <p class="summary">The scoring logic I&#x27;d use to rank collections accounts, pointed at Durham precincts: which ones a turnout campaign should reach first, and why.</p>
+        <p class="tags">Civic data · Prioritization · Python</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Civic data</p>
+        <h3><a href="https://github.com/gnikrj/portfolio/tree/main/projects/durham-voter-turnout-analysis">Durham County Registration &amp; Turnout Analysis</a></h3>
+        <p class="summary">Where Durham&#x27;s registration and turnout lag, and for whom, from public NC State Board of Elections and Census data at the precinct level.</p>
+        <p class="tags">Civic data · Public data · Python</p>
+      </article>
+      <article class="card is-soon">
+        <p class="eyebrow">AI tools<span class="status">Coming soon</span></p>
+        <h3>SEC EDGAR Order-to-Cash MCP Server</h3>
+        <p class="summary">Ask Claude how any public company&#x27;s collections compare to its peers. Five MCP tools pull AR, DSO and deferred revenue straight from SEC filings, and every number names the line it came from.</p>
+        <p class="tags">MCP · Claude · Order-to-cash · Python</p>
+      </article>
+      <article class="card is-soon">
+        <p class="eyebrow">AI tools<span class="status">Coming soon</span></p>
+        <h3>Cash Application &amp; Exceptions Desk</h3>
+        <p class="summary">Rules first, then Claude for the payments rules can&#x27;t place, with every control enforced in code. Zero false auto-applications on 220 synthetic payments.</p>
+        <p class="tags">AI in finance · Order-to-cash · Node.js · Python</p>
+      </article></div>
+    <p class="note">Everything here uses public or synthetic data. No employer code or data.</p>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How I work</h2>
+    <div class="steps"><div class="step"><span class="n">01</span><h3>Sit with the team</h3><p>I start where the work happens: shadowing the people who run the process and asking how it really works, not how the documentation says it works.</p></div><div class="step"><span class="n">02</span><h3>Find the real problem</h3><p>A request for AI is a hypothesis. Sometimes the fix is a step removed or a field standardized, and sometimes it&#x27;s an agent.</p></div><div class="step"><span class="n">03</span><h3>Prototype in days</h3><p>A working version in front of users beats a slide. We test it against a real deliverable and adjust.</p></div><div class="step"><span class="n">04</span><h3>Make it trustworthy</h3><p>Every number traces to a source, outputs get checked against the data, and controls are built in rather than bolted on.</p></div><div class="step"><span class="n">05</span><h3>Leave them owning it</h3><p>Guides, training and side-by-side building, so the team can run and extend the tool after I move on.</p></div><div class="step"><span class="n">06</span><h3>Know what to say no to</h3><p>Not every request should be built. I reframe it to the underlying problem and say no when the value isn&#x27;t there.</p></div></div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <details class="job" open><summary><span class="org">ZoomInfo</span>
+      <span class="role">Senior Manager, AR &amp; Finance AI Transformation</span><span class="yrs">2023 – present</span></summary>
+      <ul><li>Led the HighRadius collections rollout and the move off the legacy tool</li><li>Build AI tools, monitors and knowledge layers for accounting, FP&amp;A and collections</li><li>Run the AI Accounting Champions program for the finance and accounting org</li></ul></details><details class="job"><summary><span class="org">Jobcase</span>
+      <span class="role">Business Intelligence Manager</span><span class="yrs">2022 – 2023</span></summary>
+      <ul><li>Wrote the SQL behind automated job-ad pricing and built Tableau dashboards for sales and account teams</li></ul></details><details class="job"><summary><span class="org">IBM</span>
+      <span class="role">Quote-to-cash leadership roles</span><span class="yrs">1999 – 2022</span></summary>
+      <ul><li>Ran the North America DSO and collections forecast</li><li>Built the data pipeline behind IBM&#x27;s receivables factoring program</li><li>Led a 35-person collections organization; set up the Strategic Outsourcing billing team</li></ul></details>
+    <div class="stack"><div class="sgroup"><h3>AI &amp; building</h3><p>Claude Code · Claude Skills · MCP · APIs · Slack integrations · Evals · GitHub</p></div><div class="sgroup"><h3>Data</h3><p>SQL · Python · Node.js · Snowflake · Power BI / Fabric · Tableau · Excel</p></div><div class="sgroup"><h3>Finance systems</h3><p>SAP S/4HANA · Salesforce · HighRadius · Stripe · Okta SSO · Jira &amp; Confluence</p></div></div>
+    <ul class="edu"><li><strong>Colgate University</strong> <span>BA, English Literature</span></li><li><strong>Lean Six Sigma Green Belt</strong> <span>IBM</span></li><li><strong>Professional Scrum Master I</strong> <span>Scrum.org</span></li></ul>
+  </section>
+
+  <section aria-labelledby="beyond-h">
+    <h2 id="beyond-h">Beyond work</h2>
+    <p class="prose">Outside work I&#x27;m in Durham, NC. I chaired the City of Durham Human Relations Commission from 2018 to 2024 and work on voter turnout with Bull City Votes. The civic data projects above come from that work.</p>
+  </section>
+</main>
+<footer class="wrap">&copy; 2026 Jeff King · Durham, NC</footer>
+</body>
+</html>

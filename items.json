@@ -1,0 +1,154 @@
+{
+  "name": "Jeff King",
+  "intro": [
+    "Hi, I'm Jeff. I've spent more than 25 years in quote-to-cash and finance operations, at IBM and now ZoomInfo. These days most of my time goes to getting finance teams to build with AI, inside controls they can trust.",
+    "I like messy processes, the data underneath them, and the point where a team starts building its own tools. Outside work I'm in Durham, NC, where I chaired the city's Human Relations Commission and work on voter turnout with Bull City Votes. This page collects the public pieces of both."
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jeffking99"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/gnikrj/portfolio"
+    }
+  ],
+  "items": [
+    {
+      "title": "SEC EDGAR Order-to-Cash MCP Server",
+      "format": "Application",
+      "date": "2026-12",
+      "featured": true,
+      "summary": "Ask Claude how any public company's collections compare to its peers. Five MCP tools pull AR, DSO and deferred revenue straight from SEC filings, and every number names the line it came from.",
+      "tags": [
+        "MCP",
+        "Claude",
+        "Order-to-cash",
+        "Python",
+        "SEC EDGAR"
+      ],
+      "category": "AI tools",
+      "status": "Coming soon",
+      "snippet": [
+        "> compare_peers([SNOW, DDOG, MDB, CRM])",
+        "SNOW   DSO 101.6d  def.rev 71.5%",
+        "DDOG   DSO  78.9d  def.rev 34.8%",
+        "MDB    DSO  73.9d  def.rev 15.7%",
+        "source: AccountsReceivableNetCurrent"
+      ]
+    },
+    {
+      "title": "Ledgerline: an order-to-cash engine with controls as code",
+      "category": "AI tools",
+      "status": "Live",
+      "date": "2026-12",
+      "url": "https://github.com/gnikrj/ledgerline",
+      "case_study": "/ledgerline/",
+      "summary": "Bills SaaS and usage customers, recognizes revenue under ASC 606, applies cash and ages AR from one event log, with key controls enforced by the Rust compiler and a SOX-style evidence pack on every run. Synthetic data.",
+      "tags": [
+        "Rust",
+        "ASC 606",
+        "SOX controls",
+        "Order-to-cash"
+      ],
+      "snippet": [
+        "$ ledgerline run scenarios",
+        "20 scenarios   103/103 checks",
+        "17/17 controls held",
+        "defects caught    8",
+        "Overall: PASS"
+      ],
+      "lead": true,
+      "console": "/ledgerline/app/",
+      "try": "/ledgerline/#try",
+      "image": "img/ledgerline.jpg",
+      "proof": [
+        [
+          "20",
+          "scenarios, all passing"
+        ],
+        [
+          "103/103",
+          "expected results matched to the cent"
+        ],
+        [
+          "17",
+          "controls tested on every run"
+        ]
+      ]
+    },
+    {
+      "title": "Cash Application & Exceptions Desk",
+      "format": "Application",
+      "date": "2026-11",
+      "featured": true,
+      "summary": "Rules first, then Claude for the payments rules can't place, with every control enforced in code. Zero false auto-applications on 220 synthetic payments.",
+      "tags": [
+        "AI in finance",
+        "Order-to-cash",
+        "Node.js",
+        "Python",
+        "SQL"
+      ],
+      "category": "AI tools",
+      "status": "Coming soon",
+      "snippet": [
+        "> cashdesk run --no-ai",
+        "220 payments  $10.2M",
+        "auto-applied        74",
+        "review queue       113",
+        "unapplied           33",
+        "false auto-applies   0"
+      ]
+    },
+    {
+      "title": "A Prioritization Model for Voter Outreach",
+      "format": "Analysis",
+      "date": "2026-08",
+      "featured": true,
+      "image": "img/voter-outreach.png",
+      "url": "https://github.com/gnikrj/portfolio/tree/main/projects/voter-outreach-prioritization",
+      "summary": "The scoring logic I'd use to rank collections accounts, pointed at Durham precincts: which ones a turnout campaign should reach first, and why.",
+      "tags": [
+        "Civic data",
+        "Prioritization",
+        "Python"
+      ],
+      "category": "Civic data",
+      "status": "Complete"
+    },
+    {
+      "title": "Durham County Registration & Turnout Analysis",
+      "format": "Analysis",
+      "date": "2026-08",
+      "featured": true,
+      "image": "img/turnout-gap.png",
+      "url": "https://github.com/gnikrj/portfolio/tree/main/projects/durham-voter-turnout-analysis",
+      "summary": "Where Durham's registration and turnout lag, and for whom, from public NC State Board of Elections and Census data at the precinct level.",
+      "tags": [
+        "Civic data",
+        "Public data",
+        "Python"
+      ],
+      "category": "Civic data",
+      "status": "Complete"
+    },
+    {
+      "title": "AR Aging & Collections Prioritizer",
+      "format": "Analysis",
+      "date": "2026-08",
+      "featured": true,
+      "image": "img/ar-priority.png",
+      "url": "https://github.com/gnikrj/portfolio/tree/main/projects/ar-collections-prioritizer",
+      "summary": "A synthetic order-to-cash dataset with DSO, aging buckets and a scoring model for which accounts to chase first.",
+      "tags": [
+        "Order-to-cash",
+        "Synthetic data",
+        "Python"
+      ],
+      "category": "Order-to-cash analysis",
+      "status": "Complete"
+    }
+  ]
+}
