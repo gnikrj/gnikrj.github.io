@@ -39,13 +39,13 @@
       ]
     },
     {
-      "title": "Ledgerline: an order-to-cash engine with controls as code",
+      "title": "Ledgerline: order-to-cash with the controls built in",
       "category": "AI tools",
       "status": "Live",
       "date": "2026-12",
       "url": "https://github.com/gnikrj/ledgerline",
       "case_study": "/ledgerline/",
-      "summary": "Bills SaaS and usage customers, recognizes revenue under ASC 606, applies cash and ages AR from one event log, with key controls enforced by the Rust compiler and a SOX-style evidence pack on every run. Synthetic data.",
+      "summary": "A working order-to-cash system for a software company. It bills customers, books revenue under ASC 606, applies payments and tracks what's overdue, and it tests its own accounting controls every time it runs. Open the console and use it the way an AR team would. All data is synthetic.",
       "tags": [
         "Rust",
         "ASC 606",
