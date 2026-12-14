@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 p = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
 data = json.loads((ROOT / "items.json").read_text(encoding="utf-8"))
-items = [i for i in data["items"] if not i.get("draft")]
+# A project shows only once it has a public link; unpublished work stays out of sight until it ships.
+items = [i for i in data["items"] if not i.get("draft") and i.get("url")]
 lead = next((i for i in items if i.get("lead")), None)
 # Work first, newest first; civic projects after; projects not yet public last.
 rest = sorted((i for i in items if i is not lead),
@@ -87,7 +88,19 @@ page = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p['name'])}: finance operations and AI</title>
-<meta name="description" content="{e(p['bio'])}">
+<meta name="description" content="{e(p['tagline'])}">
+<link rel="canonical" href="{e(p['site'])}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{e(p['site'])}/">
+<meta property="og:title" content="{e(p['name'])}: finance operations and AI">
+<meta property="og:description" content="{e(p['tagline'])}">
+<meta property="og:image" content="{e(p['site'])}/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(p['name'])}: finance operations and AI for finance teams">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -98,8 +111,9 @@ page = f"""<!DOCTYPE html>
 </div></header>
 <main id="main" class="wrap">
   <section class="hero">
-    <p class="eyebrow accent">{e(' · '.join(p['roles'][:2]))}</p>
-    <h1>Hi, I'm Jeff.</h1>
+    {f'<p class="eyebrow accent">{e(p["eyebrow"])}</p>' if p.get('eyebrow') else ''}
+    <h1>{e(p['name'])}</h1>
+    <p class="lede">{' <span class="sep" aria-hidden="true">/</span> '.join(f'<span class="nw">{e(x)}</span>' for x in p['headline'].split(' / '))}</p>
     <p class="bio">{e(p['bio'])}</p>
     <div class="stats">{stats}</div>
   </section>
