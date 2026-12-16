@@ -35,52 +35,81 @@ def thumb(i):
     return ""
 
 
-def card(i):
-    live = bool(i.get("url"))
-    tags = " · ".join(e(x) for x in i.get("tags", [])[:4])
-    status = "" if i.get("status") in ("Complete", "Live") else f'<span class="status">{e(i.get("status", ""))}</span>'
-    title = f'<a href="{e(i["url"])}">{e(i["title"])}</a>' if live else e(i["title"])
+STAIR = ('<svg class="stair" viewBox="0 0 64 64" aria-hidden="true"><rect class="s1" x="0" y="40" width="20" height="24"/>'
+         '<rect class="s2" x="20" y="20" width="20" height="44"/><rect class="s3" x="40" y="0" width="24" height="64"/></svg>')
+LANGS = ("Rust", "Python", "SQL", "Node.js", "TypeScript")
+
+
+def row(i):
+    lang = next((t for t in i.get("tags", []) if t in LANGS), (i.get("tags") or [""])[0])
     return f"""
-      <article class="card{'' if live else ' is-soon'}">
-        <p class="eyebrow">{e(i['category'])}{status}</p>
-        <h3>{title}</h3>
-        <p class="summary">{e(i['summary'])}</p>
-        <p class="tags">{tags}</p>
-      </article>"""
+      <li class="row reveal">
+        <h3><a href="{e(i['url'])}">{e(i['title'])}</a><span class="cat">{e(i['category'])}</span></h3>
+        <p>{e(i['summary'])}</p>
+        <span class="tag">{e(lang)}</span>
+      </li>"""
+
+
+def stat(n, k, ok=False):
+    return f'<div class="stat{" ok" if ok else ""}"><span class="n">{e(n)}</span><span class="k">{e(k)}</span></div>'
 
 
 def lead_block(i):
-    proof = "".join(f'<div class="stat"><span class="num">{e(n)}</span><span class="lbl">{e(l)}</span></div>' for n, l in i.get("proof", []))
+    # 103/103 is the passing figure, so it gets seed green; every other number stays ink.
+    proof = "".join(stat(n, k, "/" in n) for n, k in i.get("proof", []))
     title, _, sub = i["title"].partition(":")
+    story = f'<a class="btn" href="{e(i["story"])}">Why I built it</a>' if i.get("story") else ""
     return f"""
-  <section id="work" class="lead" aria-labelledby="lead-h">
-    <p class="eyebrow accent">Featured project · live</p>
-    <div class="lead__grid">
-      <div>
-        <h2 id="lead-h">{e(title)}<span class="lead__sub">{e(sub.strip())}</span></h2>
-        <p class="summary">{e(i['summary'])}</p>
+  <section id="work" class="sec" aria-labelledby="lead-h">
+    <div class="stage reveal">
+      <div class="plane" aria-hidden="true"></div>
+      <article class="card">
+        <p class="label">Featured work · live</p>
+        <h2 id="lead-h">{e(title)}</h2>
+        <p class="sub">{e(sub.strip())}</p>
+        <p>{e(i['summary'])}</p>
         <div class="actions">
           <a class="btn primary" href="{e(i['console'])}">Open the console</a>
           <a class="btn" href="{e(i['try'])}">Try to break it</a>
+          {story}
           {ext(i['url'], 'Code')}
         </div>
-      </div>
-      <a class="lead__shot" href="{e(i['console'])}" aria-label="Open the Ledgerline console">{thumb(i)}</a>
+        <div class="stats">{proof}</div>
+      </article>
     </div>
-    <div class="stats">{proof}</div>
   </section>"""
 
 
-links = "".join(ext(l["url"], l["label"], "navlink") for l in p["links"])
-stats = "".join(f'<div class="stat"><span class="num">{e(s["num"])}</span><span class="lbl">{e(s["label"])}</span></div>' for s in p["stats"])
-how = "".join(f'<div class="step"><span class="n">{n:02d}</span><h3>{e(h["t"])}</h3><p>{e(h["d"])}</p></div>' for n, h in enumerate(p["how"], 1))
+links = "".join(f'<a href="{e(l["url"])}">{e(l["label"])} {ARROW}</a>' for l in p["links"])
+stats = "".join(stat(s["num"], s["label"]) for s in p["stats"])
+how = "".join(f'<li class="reveal"><span class="num">{n:02d}</span><div class="t">{e(h["t"])}.</div><div class="d">{e(h["d"])}</div></li>'
+              for n, h in enumerate(p["how"], 1))
 exp = "".join(
-    f"""<details class="job"{' open' if n == 0 else ''}><summary><span class="org">{e(x['org'])}</span>
-      <span class="role">{e(x['role'])}</span><span class="yrs">{e(x['years'])}</span></summary>
-      <ul>{''.join(f'<li>{e(pt)}</li>' for pt in x['points'])}</ul></details>"""
-    for n, x in enumerate(p["experience"]))
-stack = "".join(f'<div class="sgroup"><h3>{e(g["group"])}</h3><p>{" · ".join(e(s) for s in g["items"])}</p></div>' for g in p["stack"])
-edu = "".join(f'<li><strong>{e(x["t"])}</strong> <span>{e(x["d"])}</span></li>' for x in p["education"])
+    f"""<div class="job reveal"><div><h3>{e(x['org'])}</h3><span class="yrs">{e(x['years'])}</span></div>
+      <div><p class="role">{e(x['role'])}</p><ul>{''.join(f'<li>{e(pt)}</li>' for pt in x['points'])}</ul></div></div>"""
+    for x in p["experience"])
+facts = "".join(f'<div><h3>{e(g["group"])}</h3><p>{" · ".join(e(s) for s in g["items"])}</p></div>' for g in p["stack"])
+facts += '<div><h3>Education</h3><ul>' + "".join(f'<li>{e(x["t"])}, {e(x["d"])}</li>' for x in p["education"]) + "</ul></div>"
+label = " · ".join(e(x) for x in p["headline"].split(" / "))
+
+REVEAL_JS = """<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(el){ el.classList.add('in'); }); return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    var k = 0;
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.style.transitionDelay = (k++ * 90) + 'ms';
+      en.target.classList.add('in'); io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>"""
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -99,49 +128,58 @@ page = f"""<!DOCTYPE html>
 <meta property="og:image" content="{e(p['site'])}/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(p['name'])}: finance operations and AI for finance teams">
+<meta property="og:image:alt" content="{e(p['name'])}: finance operations and AI">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body data-theme="light">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#">{e(p['name'])}</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#how">How I work</a><a href="#experience">Experience</a>{links}</nav>
+  <a class="brand" href="/">{STAIR}<span>{e(p['name'])}<span class="dot"></span></span></a>
+  <nav aria-label="Sections"><a href="#work">Work</a>{'<a href="#how">How I work</a>' if p.get('show_how') else ''}<a href="#experience">Experience</a><a href="{e(p['resume'])}">Resume</a>{links}</nav>
 </div></header>
-<main id="main" class="wrap">
+<main id="main">
+  <div class="wrap">
   <section class="hero">
-    {f'<p class="eyebrow accent">{e(p["eyebrow"])}</p>' if p.get('eyebrow') else ''}
-    <h1>{e(p['name'])}</h1>
-    <p class="lede">{' <span class="sep" aria-hidden="true">/</span> '.join(f'<span class="nw">{e(x)}</span>' for x in p['headline'].split(' / '))}</p>
-    <p class="bio">{e(p['bio'])}</p>
-    <div class="stats">{stats}</div>
+    <div>
+      <p class="label">{label}</p>
+      <h1>{e(p['name'])}</h1>
+      <p class="lead">{e(p['bio'])}</p>
+      <div class="links"><a href="#work">See the work <span class="ext">&rarr;</span></a><a href="{e(p['resume'])}">Resume (PDF)</a></div>
+    </div>
+    <div class="art">{STAIR}<div class="meta">{e(p.get('career_line', ''))}</div></div>
   </section>
+  <div class="stats">{stats}</div>
 {lead_block(lead) if lead else ''}
-  <section aria-labelledby="more-h">
-    <h2 id="more-h">More work</h2>
-    <div class="grid">{''.join(card(i) for i in rest)}</div>
+  <section class="sec" aria-labelledby="more-h">
+    <h2 id="more-h" class="label">More work</h2>
+    <ul class="rows">{''.join(row(i) for i in rest)}</ul>
     <p class="note">Everything here uses public or synthetic data. No employer code or data.</p>
   </section>
-
-  <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">How I work</h2>
-    <div class="steps">{how}</div>
-  </section>
-
-  <section id="experience" aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience</h2>
+  </div>
+{f"""  <div class="intertitle" data-theme="dark" role="note"><p><span class="mark" aria-hidden="true"></span>{e(p['intertitle'])}</p></div>
+""" if p.get('intertitle') else ''}
+{f"""  <section id="how" class="room" data-theme="dark" aria-labelledby="how-h"><div class="wrap">
+    <h2 id="how-h" class="label">How I work</h2>
+    <ol>{how}</ol>
+  </div></section>
+""" if p.get('show_how') else ''}
+  <div class="wrap">
+  <section id="experience" class="sec" aria-labelledby="exp-h">
+    <h2 id="exp-h" class="label">Experience</h2>
     {exp}
-    <div class="stack">{stack}</div>
-    <ul class="edu">{edu}</ul>
+    <div class="facts">{facts}</div>
   </section>
 
-  <section aria-labelledby="beyond-h">
-    <h2 id="beyond-h">Beyond work</h2>
+  <section class="sec" aria-labelledby="beyond-h">
+    <h2 id="beyond-h" class="label">Beyond work</h2>
     <p class="prose">{e(p['beyond'])}</p>
   </section>
+  </div>
 </main>
-<footer class="wrap">&copy; 2026 {e(p['name'])} · Durham, NC</footer>
+<footer><div class="wrap"><span>&copy; 2026 {e(p['name'])} · Durham, NC</span></div></footer>
+{REVEAL_JS}
 </body>
 </html>
 """

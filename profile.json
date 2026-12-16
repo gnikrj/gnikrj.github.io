@@ -146,5 +146,8 @@
   "site": "https://jeffreyrking.com",
   "tagline": "20+ years in order-to-cash. I build the AI tools finance teams can trust, and teach them to run them.",
   "eyebrow": "",
-  "headline": "Financial operations leader / AI builder / Finance automation"
+  "headline": "Financial operations leader / AI builder / Finance automation",
+  "resume": "/jeff-king-resume.pdf",
+  "show_how": false,
+  "career_line": "IBM → Jobcase → ZoomInfo"
 }
