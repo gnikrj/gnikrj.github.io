@@ -1,0 +1,36 @@
+/* Resume and cover letter: one letterhead, US Letter, white page, all live text.
+   Colours come from ../tokens.css (light theme). Fallbacks: Georgia, Arial, Consolas. */
+@page { size: Letter; margin: 0.7in; }
+* { box-sizing: border-box; }
+html, body { background: white; }
+body { margin: 0; color: var(--ink); font: 9.1pt/1.27 var(--font-sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { max-width: 7.1in; margin: 0 auto; }
+@media screen { body { background: var(--plaster); padding: 24px 0; } .page { background: white; padding: 0.7in; max-width: 8.5in; } }
+
+/* Letterhead: identical on both documents */
+.head { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 9px; border-bottom: 1px solid var(--muralla); }
+.head svg { width: 20px; height: 20px; margin-top: 4px; flex: none; }
+.name { font-family: var(--font-display); font-size: 24pt; line-height: 1; letter-spacing: -.01em; font-weight: 450; margin: 0; }
+.contact { font-size: 9pt; line-height: 1.4; color: var(--weimaraner); margin-top: 5px; }
+.contact a { color: inherit; text-decoration: none; }
+
+/* Resume */
+.summary { margin: 7px 0 0; }
+h2 { font-size: 8pt; line-height: 1.2; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muralla); margin: 9px 0 3px; padding-top: 6px; border-top: 1px solid var(--hairline); }
+.org { display: flex; justify-content: space-between; align-items: baseline; margin: 5px 0 0; font-weight: 600; font-size: 9.8pt; }
+.org .loc { font-weight: 400; color: var(--weimaraner); }
+.role { display: flex; justify-content: space-between; align-items: baseline; margin: 3px 0 1px; font-weight: 600; }
+.date { font-family: var(--font-mono); font-size: 8.4pt; font-weight: 400; color: var(--weimaraner); white-space: nowrap; padding-left: 12px; }
+.desc { font-family: var(--font-display); font-style: italic; color: var(--weimaraner); margin: 3px 0 0; font-size: 10pt; }
+ul { margin: 2px 0 3px; padding-left: 14px; }
+li { margin-bottom: 1px; }
+li::marker { color: var(--weimaraner); }
+p { margin: 2px 0 3px; }
+.org, .role, .desc, h2 { break-after: avoid; }
+li { break-inside: avoid; }
+
+/* Cover letter */
+.meta { font-family: var(--font-mono); font-size: 8.6pt; color: var(--weimaraner); margin: 22px 0 16px; }
+.letter p { font-size: 11pt; line-height: 1.55; margin: 0 0 11pt; max-width: 62ch; }
+.sign { font-family: var(--font-display); font-style: italic; font-size: 16pt; line-height: 1.3; margin: 20px 0 3px; }
+.sig-name { font-size: 10pt; color: var(--weimaraner); }
