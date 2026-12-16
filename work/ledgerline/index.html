@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built Ledgerline | Jeff King</title>
+<meta name="description" content="Why I built an order-to-cash engine with the accounting controls built in, and the judgment calls behind it.">
+<link rel="canonical" href="https://jeffreyrking.com/work/ledgerline/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jeffreyrking.com/work/ledgerline/">
+<meta property="og:title" content="Why I built Ledgerline">
+<meta property="og:description" content="An order-to-cash engine with the accounting controls built in, and the judgment calls behind it.">
+<meta property="og:image" content="https://jeffreyrking.com/img/ledgerline-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="light">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="stair" viewBox="0 0 64 64" aria-hidden="true"><rect class="s1" x="0" y="40" width="20" height="24"/><rect class="s2" x="20" y="20" width="20" height="44"/><rect class="s3" x="40" y="0" width="24" height="64"/></svg><span>Jeff King<span class="dot"></span></span></a>
+  <nav aria-label="Site"><a href="/#work">Work</a><a href="/jeff-king-resume.pdf">Resume</a></nav>
+</div></header>
+<main id="main" class="wrap story">
+  <p class="label">Case study · Ledgerline</p>
+  <h1>Why I built Ledgerline</h1>
+  <p class="lead">An order-to-cash engine with the accounting controls built in, and the judgment calls behind it.</p>
+  <div class="actions">
+    <a class="btn primary" href="/ledgerline/app/">Open the console</a>
+    <a class="btn" href="/ledgerline/#try">Try to break it</a>
+    <a class="btn" href="https://github.com/gnikrj/ledgerline">Code <span class="ext" aria-hidden="true">&#8599;</span></a>
+  </div>
+
+  <h2>The problem</h2>
+  <p>After more than 20 years in order-to-cash, the problems I've spent the most time on almost never lived inside one system. They lived in the hand-offs: usage that never got billed, an invoice that went out late, cash that came in and sat unapplied, credit granted without anyone checking the contract. Each team's numbers looked fine on their own, and the gap only showed up later, usually as a DSO number nobody could fully explain.</p>
+  <p>I wanted to see what it would take to model the whole path in one place, from contract to cash, with the controls that keep it honest built in from the start instead of checked after the fact.</p>
+
+  <h2>What I built</h2>
+  <p>Ledgerline replays a software company's contracts, usage, invoices and payments as one event log. From that log it bills, recognizes revenue under ASC 606, applies cash, ages receivables and tests 17 SOX-style controls on every run. One command runs 20 scenarios and writes an evidence pack an auditor could walk through. All 103 expected results match to the cent.</p>
+  <p>The part I care about most is that four of those controls can't be skipped. The engine is written in Rust, and its types make some mistakes impossible to write: a journal entry that doesn't balance, billing a contract that hasn't passed its credit check, billing usage from a month that isn't closed, or applying the same payment twice. If code tries, it doesn't compile. For a controls person, that's a different kind of assurance than a test that runs after the fact.</p>
+  <p>On top of the engine there's an operator console for a made-up company, Northbeam Data. It runs entirely in your browser, and you can work it the way an AR team would: approve an AI cash match, record a payment, close the month and watch the controls react.</p>
+
+  <h2>Judgment calls</h2>
+  <p>Most of the real work was deciding how the engine should behave when the answer isn't obvious. A few examples:</p>
+  <ul class="calls">
+    <li><b>Credit checks leave out usage.</b> Usage is variable, so the check counts open AR plus the fixed fees of the new contract. A usage-only customer can still be billed, and that's documented as a choice rather than hidden.</li>
+    <li><b>Never apply cash to the wrong customer.</b> If a remittance points at someone else's invoice, the cash stays unapplied and gets noted. A wrong match is worse than a slow one.</li>
+    <li><b>A short-pay is only a deduction when there's a reason.</b> Otherwise it stays in AR, so deductions don't become a place where unexplained differences go to hide.</li>
+    <li><b>Closed periods stay closed.</b> A late change posts as a catch-up in the next open month instead of reopening one that's already reported.</li>
+    <li><b>AI suggests, people decide.</b> The AI only proposes cash matches. It applies one on its own only at 90% confidence or better and $50K or less, with an exact tie to the right customer. Everything else goes to a person, and someone who changed the AI policy can't approve its suggestions.</li>
+  </ul>
+  <p>Every call like these is written down in the repository with the reason for it, because the reasoning is what an auditor or a new team member actually needs.</p>
+
+  <h2>Measuring the whole clock</h2>
+  <p>DSO only starts counting once an invoice exists, so it misses a lot of where time actually goes. Ledgerline time-stamps every hand-off, from contract signed to access live, billing date to invoice, invoice to cash, and cash to applied. The console's Analytics page shows where the days go and where work is piling up, which is usually more useful than the DSO number alone.</p>
+
+  <h2>What's next</h2>
+  <p>A terms and billing simulator that shows what payment terms cost in cash, credit-based terms with an approver who isn't the seller, and AI for credit and collections that can recommend but can never change a limit or a due date.</p>
+
+  <p class="note">Ledgerline uses synthetic data, and its accounting policies are illustrative. It's a portfolio project, not accounting advice or production software.</p>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Jeff King · Durham, NC</span></div></footer>
+</body>
+</html>
