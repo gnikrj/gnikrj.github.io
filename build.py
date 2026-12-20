@@ -137,7 +137,7 @@ page = f"""<!DOCTYPE html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">{STAIR}<span>{e(p['name'])}<span class="dot"></span></span></a>
-  <nav aria-label="Sections"><a href="#work">Work</a>{'<a href="#how">How I work</a>' if p.get('show_how') else ''}<a href="#experience">Experience</a><a href="{e(p['resume'])}">Resume</a>{links}</nav>
+  <nav aria-label="Sections"><a href="#work">Work</a>{'<a href="#how">How I work</a>' if p.get('show_how') else ''}<a href="#experience">Experience</a>{f'<a href="{e(p["resume"])}">Resume</a>' if p.get('resume') else ''}{links}</nav>
 </div></header>
 <main id="main">
   <div class="wrap">
@@ -146,7 +146,7 @@ page = f"""<!DOCTYPE html>
       <p class="label">{label}</p>
       <h1>{e(p['name'])}</h1>
       <p class="lead">{e(p['bio'])}</p>
-      <div class="links"><a href="#work">See the work <span class="ext">&rarr;</span></a><a href="{e(p['resume'])}">Resume (PDF)</a></div>
+      <div class="links"><a href="#work">See the work <span class="ext">&rarr;</span></a>{f'<a href="{e(p["resume"])}">Resume (PDF)</a>' if p.get('resume') else ''}</div>
     </div>
     <div class="art">{STAIR}<div class="meta">{e(p.get('career_line', ''))}</div></div>
   </section>
