@@ -120,13 +120,13 @@
       "status": "Complete"
     },
     {
-      "title": "Durham County Registration & Turnout Analysis",
+      "title": "The 2026 Election in North Carolina and Durham County",
       "format": "Analysis",
-      "date": "2026-08",
+      "date": "2026-12",
       "featured": true,
-      "image": "img/turnout-gap.png",
-      "url": "https://github.com/gnikrj/portfolio/tree/main/projects/durham-voter-turnout-analysis",
-      "summary": "Where Durham's registration and turnout lag, and for whom, from public NC State Board of Elections and Census data at the precinct level.",
+      "image": "work/nc-2026-election/charts/01_turnout_durham_vs_nc.png",
+      "url": "/work/nc-2026-election/",
+      "summary": "Who voted, where provisional ballots happened and which ones counted, and how much Durham moved statewide results, from public NC State Board of Elections data.",
       "tags": [
         "Civic data",
         "Public data",
