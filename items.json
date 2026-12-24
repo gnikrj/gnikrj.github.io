@@ -120,6 +120,18 @@
       "status": "Complete"
     },
     {
+      "title": "Start with the Painting: North Carolina's Art Museums",
+      "category": "Arts and culture",
+      "status": "Complete",
+      "date": "2026-12-24",
+      "url": "/work/nc-art-explorer/",
+      "summary": "Browse 41 works in North Carolina museums by color, date or place, along with newer artists, roadside art and what's on now. Save the ones you like and they turn into a trip.",
+      "tags": [
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
       "title": "Find a College That Fits",
       "category": "Civic data",
       "status": "Complete",

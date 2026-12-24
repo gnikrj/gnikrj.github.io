@@ -18,7 +18,7 @@ items = [i for i in data["items"] if not i.get("draft") and i.get("url")]
 lead = next((i for i in items if i.get("lead")), None)
 # Work first, newest first; civic projects after; projects not yet public last.
 rest = sorted((i for i in items if i is not lead),
-              key=lambda i: (not i.get("url"), i.get("category") == "Civic data", "".join(chr(255 - ord(c)) for c in i.get("date", ""))))
+              key=lambda i: (not i.get("url"), i.get("category") in ("Civic data", "Arts and culture"), "".join(chr(255 - ord(c)) for c in i.get("date", ""))))
 e = html.escape
 ARROW = '<span class="ext" aria-hidden="true">&#8599;</span>'
 
