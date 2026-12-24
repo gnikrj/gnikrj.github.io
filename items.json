@@ -120,6 +120,18 @@
       "status": "Complete"
     },
     {
+      "title": "Find a College That Fits",
+      "category": "Civic data",
+      "status": "Complete",
+      "date": "2026-12-24",
+      "url": "/work/college-finder/",
+      "summary": "Finish one sentence and see which of 2,545 US colleges fit, what families like yours pay, and how many students graduate. No rankings.",
+      "tags": [
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
       "title": "How Many People Are Homeless in Durham?",
       "format": "Data story",
       "date": "2026-12",
