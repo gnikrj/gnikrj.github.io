@@ -120,6 +120,21 @@
       "status": "Complete"
     },
     {
+      "title": "How Many People Are Homeless in Durham?",
+      "format": "Data story",
+      "date": "2026-12",
+      "featured": true,
+      "url": "/work/durham-homelessness/",
+      "summary": "The official count is 381. The City's own list had 1,295 that same month. A scrolling story about who gets counted, who gets left out, and what has changed since 2016.",
+      "tags": [
+        "Civic data",
+        "Public data",
+        "Python"
+      ],
+      "category": "Civic data",
+      "status": "Complete"
+    },
+    {
       "title": "The 2026 Election in North Carolina and Durham County",
       "format": "Analysis",
       "date": "2026-12",
