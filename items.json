@@ -118,7 +118,8 @@
         "Python"
       ],
       "category": "Civic data",
-      "status": "Complete"
+      "status": "Complete",
+      "group": "civic"
     },
     {
       "title": "Start with the Painting: North Carolina's Art Museums",
@@ -130,7 +131,8 @@
       "tags": [
         "JavaScript",
         "Python"
-      ]
+      ],
+      "group": "life"
     },
     {
       "title": "Find a College That Fits",
@@ -142,7 +144,8 @@
       "tags": [
         "Python",
         "JavaScript"
-      ]
+      ],
+      "group": "life"
     },
     {
       "title": "How Many People Are Homeless in Durham?",
@@ -157,7 +160,8 @@
         "Python"
       ],
       "category": "Civic data",
-      "status": "Complete"
+      "status": "Complete",
+      "group": "civic"
     },
     {
       "title": "The 2026 Election in North Carolina and Durham County",
@@ -173,24 +177,21 @@
         "Python"
       ],
       "category": "Civic data",
-      "status": "Complete"
+      "status": "Complete",
+      "group": "civic"
     },
     {
-      "title": "AR Aging & Collections Prioritizer",
-      "draft": true,
-      "format": "Analysis",
-      "date": "2026-08",
-      "featured": true,
-      "image": "img/ar-priority.png",
-      "url": "https://github.com/gnikrj/portfolio/tree/main/projects/ar-collections-prioritizer",
-      "summary": "A synthetic order-to-cash dataset with DSO, aging buckets and a scoring model for which accounts to chase first.",
+      "title": "Who Should We Call First?",
+      "category": "Collections",
+      "group": "cash",
+      "status": "Complete",
+      "date": "2026-12-25",
+      "url": "/work/call-list/",
+      "summary": "Forty customers owe money and there's only time for ten calls. Move three sliders, watch the line reorder, and see how much more cash one order brings in than another. All made-up data.",
       "tags": [
-        "Order-to-cash",
-        "Synthetic data",
+        "JavaScript",
         "Python"
-      ],
-      "category": "Order-to-cash analysis",
-      "status": "Complete"
+      ]
     }
   ]
 }

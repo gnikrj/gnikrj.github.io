@@ -16,9 +16,9 @@ data = json.loads((ROOT / "items.json").read_text(encoding="utf-8"))
 # A project shows only once it has a public link; unpublished work stays out of sight until it ships.
 items = [i for i in data["items"] if not i.get("draft") and i.get("url")]
 lead = next((i for i in items if i.get("lead")), None)
-# Work first, newest first; civic projects after; projects not yet public last.
+# Newest first within each group.
 rest = sorted((i for i in items if i is not lead),
-              key=lambda i: (not i.get("url"), i.get("category") in ("Civic data", "Arts and culture"), "".join(chr(255 - ord(c)) for c in i.get("date", ""))))
+              key=lambda i: "".join(chr(255 - ord(c)) for c in i.get("date", "")))
 e = html.escape
 ARROW = '<span class="ext" aria-hidden="true">&#8599;</span>'
 
@@ -44,10 +44,25 @@ def row(i):
     lang = next((t for t in i.get("tags", []) if t in LANGS), (i.get("tags") or [""])[0])
     return f"""
       <li class="row reveal">
-        <h3><a href="{e(i['url'])}">{e(i['title'])}</a><span class="cat">{e(i['category'])}</span></h3>
+        <h3><a href="{e(i['url'])}">{e(i['title'])}</a></h3>
         <p>{e(i['summary'])}</p>
         <span class="tag">{e(lang)}</span>
       </li>"""
+
+
+# Related projects sit together: order-to-cash right under Ledgerline, then civic data, then everything else.
+GROUPS = [("cash", "More on getting paid"), ("civic", "Public data and civic work"), ("life", "Tools for everyday life")]
+
+
+def group(key, name):
+    mine = [i for i in rest if i.get("group", "life") == key]
+    if not mine:
+        return ""
+    return f"""
+  <section class="sec" aria-labelledby="g-{key}">
+    <h2 id="g-{key}" class="label">{name}</h2>
+    <ul class="rows">{''.join(row(i) for i in mine)}</ul>
+  </section>"""
 
 
 def stat(n, k, ok=False):
@@ -91,6 +106,8 @@ exp = "".join(
 facts = "".join(f'<div><h3>{e(g["group"])}</h3><p>{" · ".join(e(s) for s in g["items"])}</p></div>' for g in p["stack"])
 facts += '<div><h3>Education</h3><ul>' + "".join(f'<li>{e(x["t"])}, {e(x["d"])}</li>' for x in p["education"]) + "</ul></div>"
 label = " · ".join(e(x) for x in p["headline"].split(" / "))
+
+groups = "".join(group(*g) for g in GROUPS)
 
 REVEAL_JS = """<script>
 document.documentElement.classList.add('js');
@@ -152,9 +169,8 @@ page = f"""<!DOCTYPE html>
   </section>
   <div class="stats">{stats}</div>
 {lead_block(lead) if lead else ''}
-  <section class="sec" aria-labelledby="more-h">
-    <h2 id="more-h" class="label">More work</h2>
-    <ul class="rows">{''.join(row(i) for i in rest)}</ul>
+{groups}
+  <section class="sec">
     <p class="note">Everything here uses public or synthetic data. No employer code or data.</p>
   </section>
   </div>
