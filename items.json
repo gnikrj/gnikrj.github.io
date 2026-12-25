@@ -176,6 +176,7 @@
     },
     {
       "title": "AR Aging & Collections Prioritizer",
+      "draft": true,
       "format": "Analysis",
       "date": "2026-08",
       "featured": true,
